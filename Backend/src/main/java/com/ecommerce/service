@@ -1,0 +1,30 @@
+package com.ecommerce.service;
+
+import com.ecommerce.model.Product;
+import com.ecommerce.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductService {
+
+    private final ProductRepository productRepository;
+
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+ // 👇 Sample data added on app start
+    @PostConstruct
+    public void loadSampleProducts() {
+        productRepository.save(new Product("Laptop", 55000));
+        productRepository.save(new Product("Smartphone", 25000));
+        productRepository.save(new Product("Headphones", 3000));
+        productRepository.save(new Product("Keyboard", 1500));
+    }
+
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
+}

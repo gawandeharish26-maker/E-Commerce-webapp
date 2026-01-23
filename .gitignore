@@ -1,0 +1,10 @@
+# Node
+node_modules/
+Frontend/node_modules/
+
+# Java
+target/
+
+# Env
+.env
+
